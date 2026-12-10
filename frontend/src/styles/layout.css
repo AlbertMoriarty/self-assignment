@@ -1,0 +1,39 @@
+.header {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-weight: 700; font-size: 1.15rem; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 16px;
+  min-height: calc(100vh - 54px);
+}
+.sidebar h2 { font-size: 0.85rem; color: var(--muted); margin: 20px 0 6px; }
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text); }
+.sidebar a:hover { background: var(--border); }
+.sidebar a.active { background: var(--accent); color: #fff; }
+
+.search {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+.empty { color: var(--muted); }
+
+.main { padding: 24px 40px 60px; max-width: 860px; width: 100%; }
+
+@media (max-width: 720px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { min-height: 0; border-right: 0; border-bottom: 1px solid var(--border); }
+  .main { padding: 16px; }
+}

@@ -1,0 +1,548 @@
+[
+    {
+        "title": "Танилцуулга",
+        "topics": [
+            {
+                "slug": "intro",
+                "title": "1. Python гэж юу вэ?",
+                "blocks": [
+                    {
+                        "kind": "text",
+                        "content": "Python нь өндөр түвшний программчлалын хэл бөгөөд анх 1989 онд Нидерланд программист Guido van Rossum зохиосон байдаг.\nӨндөр түвшний гэдэг нь машины хэл буюу 2т-ын тооллын системтэй төстэй биш, хүний хэлтэй илүү дөхүү программчлалын хэл юм."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "title": "Өгөгдлийн төрлүүд",
+        "topics": [
+            {
+                "slug": "string-intro",
+                "title": "2.1.1 String гэж юу вэ?",
+                "blocks": [
+                    {
+                        "kind": "text",
+                        "content": "String өгөгдлийн төрөл нь тоо, үсэг, тэмдэг зэргийг өөртөө агуулсан тэмдэгт мөр юм.\nPython хэлэнд тэмдэгт мөрийг '' эсвэл \"\" хашилт дотор бичдэг.\nОлон мөр тэмдэгт мөрийг \"\"\" \"\"\" хашилт дотор бичдэг.\nprint() функцийг ашиглан хувьсагчийг эсвэл тэмдэгт мөрийг хэвлэж болно."
+                    },
+                    {
+                        "kind": "text",
+                        "content": "Жишээ:"
+                    },
+                    {
+                        "kind": "code",
+                        "content": "өгүүлбэр1 = \"Сайн уу!\"\nөгүүлбэр2 = 'Сайн уу!'\nөгүүлбэр3 = \"\"\"\nСайн уу!\nТавтай морил!!\n\"\"\"\nprint(өгүүлбэр1)        # -> Сайн уу!\nprint(өгүүлбэр2)        # -> Сайн уу!\nprint(өгүүлбэр3)"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "len() функц тэмдэгт мөрийн уртыг (зай, тэмдгийг оролцуулан) олно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(len(өгүүлбэр1))   # -> 8"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "String-ийг үүсгэсний дараа өөрчилж болдоггүй (immutable).\nТиймээс өгүүлбэр1[0] = \"М\" гэвэл TypeError алдаа гарна."
+                    }
+                ]
+            },
+            {
+                "slug": "string-slicing",
+                "title": "2.1.2 String индекс ба slicing",
+                "blocks": [
+                    {
+                        "kind": "text",
+                        "content": "Индекс:\nТэмдэгт мөрийн нэг үсгийг индекс ашиглан авч болдог.\nИндекс нь 0-ээс эхэлдэг. Мөн араас нь тоолж болох ба -1 ээс эхэлдэг.\nИндексээр хандах үед [] хаалт ашиглана."
+                    },
+                    {
+                        "kind": "text",
+                        "content": "Жишээ:"
+                    },
+                    {
+                        "kind": "code",
+                        "content": "үг = \"Монгол\"\nprint(үг[0])            # -> М\nprint(үг[-1])           # -> л"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "Slicing:\nХэд хэдэн үсгийг хэсэглэн авахыг slicing гэнэ.\nБичиглэл: мөр[эхлэл:төгсгөл:алхам]\nЭхлэл дэх үсэг орно, төгсгөл дэх үсэг орохгүй."
+                    },
+                    {
+                        "kind": "text",
+                        "content": "Жишээ:"
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(үг[0:3])          # -> Мон\nprint(үг[3:])           # -> гол\nprint(үг[:3])           # -> Мон\nprint(үг[-3:])          # -> гол\nprint(үг[::2])          # -> Мно\nprint(үг[::-1])         # -> логноМ"
+                    }
+                ]
+            },
+            {
+                "slug": "string-concatenate",
+                "title": "2.1.3 Тэмдэгт мөр залгах (concatenate)",
+                "blocks": [
+                    {
+                        "kind": "text",
+                        "content": "+ тэмдгээр хоёр ба түүнээс олон тэмдэгт мөрийг залгана."
+                    },
+                    {
+                        "kind": "text",
+                        "content": "Жишээ:"
+                    },
+                    {
+                        "kind": "code",
+                        "content": "овог = \"Дорж\"\nнэр = \"Бат\"\nprint(овог + \" \" + нэр)         # -> Дорж Бат"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "* тэмдгээр тэмдэгт мөрийг давтана."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"Ха\" * 3)                 # -> ХаХаХа"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "Тоог тэмдэгт мөртэй шууд залгаж болохгүй. str() функцээр хөрвүүлнэ."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "нас = 20\nprint(\"Нас: \" + str(нас))       # -> Нас: 20"
+                    }
+                ]
+            },
+            {
+                "slug": "string-fstring",
+                "title": "2.1.4 Formatted string (f-string)",
+                "blocks": [
+                    {
+                        "kind": "text",
+                        "content": "Мөрийн өмнө f бичээд, {} хаалт дотор хувьсагч эсвэл илэрхийлэл оруулна.\nТоог str() хийх шаардлагагүй тул залгахаас илүү хялбар."
+                    },
+                    {
+                        "kind": "text",
+                        "content": "Жишээ:"
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(f\"{нэр} {нас} настай.\")           # -> Бат 20 настай.\nprint(f\"Дараа жил {нас + 1} хүрнэ.\")    # -> Дараа жил 21 хүрнэ."
+                    },
+                    {
+                        "kind": "text",
+                        "content": "Хэлбэржүүлэх:"
+                    },
+                    {
+                        "kind": "code",
+                        "content": "үнэ = 1234567.891\nprint(f\"{үнэ:.2f}\")         # -> 1234567.89\nprint(f\"{үнэ:,.1f}\")        # -> 1,234,567.9\nprint(f\"{0.256:.1%}\")       # -> 25.6%\nprint(f\"{7:03}\")            # -> 007\nprint(f\"|{нэр:<6}|\")        # -> |Бат   |\nprint(f\"|{нэр:>6}|\")        # -> |   Бат|\nprint(f\"|{нэр:^7}|\")        # -> |  Бат  |"
+                    }
+                ]
+            },
+            {
+                "slug": "string-methods",
+                "title": "2.1.5 String-ийн method-ууд",
+                "blocks": [
+                    {
+                        "kind": "text",
+                        "content": "Method нь тухайн өгөгдөл дээр цэг (.) тавьж дууддаг функц юм.\nMethod-ууд анхны мөрийг өөрчлөхгүй, үр дүнг шинээр буцаана."
+                    },
+                    {
+                        "kind": "heading",
+                        "content": "Том, жижиг үсэг"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "upper() - бүх үсгийг том болгоно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"сайн\".upper())                   # -> САЙН"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "lower() - бүх үсгийг жижиг болгоно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"САЙН\".lower())                   # -> сайн"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "capitalize() - эхний үсгийг том, бусдыг жижиг болгоно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"сАЙН УУ\".capitalize())           # -> Сайн уу"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "title() - үг бүрийн эхний үсгийг том болгоно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"улаан баатар\".title())           # -> Улаан Баатар"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "swapcase() - том үсгийг жижиг, жижгийг том болгоно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"Бат\".swapcase())                 # -> бАТ"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "casefold() - харьцуулахад зориулж жижиг болгоно (lower-оос хүчтэй)."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"Straße\".casefold())              # -> strasse"
+                    },
+                    {
+                        "kind": "heading",
+                        "content": "Хайх, тоолох"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "find() - хайсан хэсгийн эхний индекс. Олдохгүй бол -1."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"banana\".find(\"na\"))              # -> 2"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "rfind() - хамгийн сүүлийн индекс. Олдохгүй бол -1."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"banana\".rfind(\"na\"))             # -> 4"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "index() - find-тэй адил, гэхдээ олдохгүй бол ValueError алдаа гарна."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"banana\".index(\"a\"))              # -> 1"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "rindex() - rfind-тэй адил, олдохгүй бол алдаа гарна."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"banana\".rindex(\"a\"))             # -> 5"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "count() - хэдэн удаа орсныг тоолно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"banana\".count(\"a\"))              # -> 3"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "startswith() - заасан хэсгээр эхэлсэн эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"main.py\".startswith(\"main\"))     # -> True"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "endswith() - заасан хэсгээр төгссөн эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"main.py\".endswith(\".py\"))        # -> True"
+                    },
+                    {
+                        "kind": "heading",
+                        "content": "Солих, цэвэрлэх"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "replace() - нэг хэсгийг өөр хэсгээр солино."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"муу өдөр\".replace(\"муу\", \"сайн\"))    # -> сайн өдөр"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "strip() - хоёр захын хоосон зайг арилгана."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"  сайн  \".strip())               # -> сайн"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "lstrip() - зүүн захыг цэвэрлэнэ."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"--сайн--\".lstrip(\"-\"))           # -> сайн--"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "rstrip() - баруун захыг цэвэрлэнэ."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"--сайн--\".rstrip(\"-\"))           # -> --сайн"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "removeprefix() - эхний заасан хэсгийг хасна (Python 3.9+)."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"test_app\".removeprefix(\"test_\")) # -> app"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "removesuffix() - төгсгөлийн заасан хэсгийг хасна (Python 3.9+)."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"app.py\".removesuffix(\".py\"))     # -> app"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "expandtabs() - tab тэмдэгтийг хоосон зайгаар солино."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"a\\tb\".expandtabs(4))             # -> a   b"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "maketrans(), translate() - олон тэмдэгтийг нэг дор солино.\nmaketrans() солих дүрмийг үүсгэж, translate() түүнийг хэрэгжүүлнэ."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "хүснэгт = str.maketrans(\"abc\", \"123\")\nprint(\"aabbcc\".translate(хүснэгт))      # -> 112233"
+                    },
+                    {
+                        "kind": "heading",
+                        "content": "Хуваах, нэгтгэх"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "split() - тэмдэгт мөрийг хувааж жагсаалт болгоно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"а,б,в\".split(\",\"))               # -> ['а', 'б', 'в']"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "rsplit() - баруун талаас нь хуваана."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"а,б,в\".rsplit(\",\", 1))           # -> ['а,б', 'в']"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "splitlines() - мөр мөрөөр нь хуваана."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"нэг\\nхоёр\".splitlines())         # -> ['нэг', 'хоёр']"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "partition() - эхний тусгаарлагчаар 3 хэсэг болгоно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"a=b=c\".partition(\"=\"))           # -> ('a', '=', 'b=c')"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "rpartition() - сүүлийн тусгаарлагчаар 3 хэсэг болгоно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"a=b=c\".rpartition(\"=\"))          # -> ('a=b', '=', 'c')"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "join() - жагсаалтын мөрүүдийг тусгаарлагчаар залгана."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"-\".join([\"2026\", \"12\", \"10\"]))   # -> 2026-12-10"
+                    },
+                    {
+                        "kind": "heading",
+                        "content": "Зэрэгцүүлэх"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "center() - голд байрлуулна."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"Бат\".center(7, \"*\"))             # -> **Бат**"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "ljust() - зүүн тийш шахаж, баруун талыг дүүргэнэ."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"Бат\".ljust(6, \".\"))              # -> Бат..."
+                    },
+                    {
+                        "kind": "text",
+                        "content": "rjust() - баруун тийш шахаж, зүүн талыг дүүргэнэ."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"Бат\".rjust(6, \".\"))              # -> ...Бат"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "zfill() - урдаас нь 0-ээр дүүргэнэ."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"42\".zfill(5))                    # -> 00042"
+                    },
+                    {
+                        "kind": "heading",
+                        "content": "Шалгах (True эсвэл False буцаана)"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "isalpha() - зөвхөн үсэг эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"Бат\".isalpha())                  # -> True"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "isdigit() - зөвхөн цифр эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"123\".isdigit())                  # -> True"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "isdecimal() - зөвхөн аравтын тооллын цифр эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"²\".isdecimal())                  # -> False"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "isnumeric() - тоон тэмдэгт эсэх (½ гэх мэтийг оруулна)."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"½\".isnumeric())                  # -> True"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "isalnum() - зөвхөн үсэг, тоо эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"abc123\".isalnum())               # -> True"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "isspace() - зөвхөн хоосон зай эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"   \".isspace())                  # -> True"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "islower() - үсгүүд нь бүгд жижиг эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"сайн\".islower())                 # -> True"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "isupper() - үсгүүд нь бүгд том эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"САЙН\".isupper())                 # -> True"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "istitle() - үг бүр том үсгээр эхэлсэн эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"Улаан Баатар\".istitle())         # -> True"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "isidentifier() - хувьсагчийн нэр болж чадах эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"нэр_1\".isidentifier())           # -> True"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "isascii() - зөвхөн ASCII тэмдэгт эсэх (кирилл бол False)."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"Бат\".isascii())                  # -> False"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "isprintable() - бүх тэмдэгт нь хэвлэгдэх боломжтой эсэх."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"a\\nb\".isprintable())             # -> False"
+                    },
+                    {
+                        "kind": "heading",
+                        "content": "Бусад"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "format() - {} хаалтны оронд утга оруулна (f-string-ээс өмнөх арга)."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"{} {} настай.\".format(\"Бат\", 20))    # -> Бат 20 настай."
+                    },
+                    {
+                        "kind": "text",
+                        "content": "format_map() - толиос утга авч оруулна."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"{name}\".format_map({\"name\": \"Бат\"})) # -> Бат"
+                    },
+                    {
+                        "kind": "text",
+                        "content": "encode() - тэмдэгт мөрийг bytes болгоно."
+                    },
+                    {
+                        "kind": "code",
+                        "content": "print(\"Бат\".encode(\"utf-8\"))            # -> b'\\xd0\\x91\\xd0\\xb0\\xd1\\x82'"
+                    }
+                ]
+            }
+        ]
+    }
+]

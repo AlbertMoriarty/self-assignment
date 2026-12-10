@@ -1,0 +1,21 @@
+:root {
+  --bg: #ffffff;
+  --panel: #f4f6f8;
+  --text: #1d2430;
+  --muted: #5d6878;
+  --border: #dde2e8;
+  --accent: #2b63a8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: var(--accent); text-decoration: none; }
+.status { padding: 24px; }
